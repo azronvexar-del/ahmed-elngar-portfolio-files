@@ -467,14 +467,14 @@ function openShowcase(index, trigger){
   showOpen = true;
   document.body.classList.add("show-lock");
   $("showPanel").scrollTop = 0;
-  $("showClose").focus();
+  $("showClose").focus({preventScroll:true});
 }
 function closeShowcase(){
   if (!showOpen) return;
   $("projOverlay").hidden = true;
   showOpen = false;
   document.body.classList.remove("show-lock");
-  if (showReturnFocus) showReturnFocus.focus();
+  if (showReturnFocus) showReturnFocus.focus({preventScroll:true});
 }
 $("showClose").addEventListener("click", closeShowcase);
 $("projOverlay").querySelector("[data-show-close]").addEventListener("click", closeShowcase);
@@ -500,8 +500,8 @@ document.addEventListener("keydown", function(e){
     if (!focusables.length) return;
     var i = focusables.indexOf(document.activeElement);
     e.preventDefault(); e.stopPropagation();
-    if (e.shiftKey) focusables[(i <= 0 ? focusables.length : i) - 1].focus();
-    else focusables[(i + 1) % focusables.length].focus();
+    if (e.shiftKey) focusables[(i <= 0 ? focusables.length : i) - 1].focus({preventScroll:true});
+    else focusables[(i + 1) % focusables.length].focus({preventScroll:true});
   }
 }, true);
 var showTouchX = null;
@@ -623,7 +623,7 @@ function openCertLightbox(index, trigger){
   certLb.hidden = false;
   certLbOpen = true;
   document.body.classList.add("cert-lb-lock");
-  $("certLbClose").focus();
+  $("certLbClose").focus({preventScroll:true});
 }
 function closeCertLightbox(){
   if (!certLbOpen) return;
@@ -631,7 +631,7 @@ function closeCertLightbox(){
   certLbOpen = false;
   document.body.classList.remove("cert-lb-lock");
   var back = certFiles[certLbIndex] || certLbReturnFocus;
-  if (back) back.focus();
+  if (back) back.focus({preventScroll:true});
 }
 certFiles.forEach(function(file, index){
   file.addEventListener("click", function(){ openCertLightbox(index, file); });
@@ -650,8 +650,8 @@ document.addEventListener("keydown", function(e){
     var btns = [$("certLbClose"), $("certLbPrev"), $("certLbNext")];
     var i = btns.indexOf(document.activeElement);
     e.preventDefault(); e.stopPropagation();
-    if (e.shiftKey) btns[(i <= 0 ? btns.length : i) - 1].focus();
-    else btns[(i + 1) % btns.length].focus();
+    if (e.shiftKey) btns[(i <= 0 ? btns.length : i) - 1].focus({preventScroll:true});
+    else btns[(i + 1) % btns.length].focus({preventScroll:true});
   }
 }, true);
 var certTouchX = null;
@@ -779,10 +779,19 @@ certLbPanel.addEventListener("touchend", function(e){
       if (a === target) a.setAttribute("aria-current", "location");
       else a.removeAttribute("aria-current");
     });
-    /* keep the active pill visible in the scrollable mobile row */
+    /* Keep the active pill visible in the scrollable mobile row by
+       scrolling ONLY that row horizontally. Never scrollIntoView here:
+       the nav is sticky, so the browser also scrolls the PAGE
+       vertically to "reveal" the link — yanking the user back up on
+       every section change while they scroll. */
     var row = target.parentElement;
     if (row && row.scrollWidth > row.clientWidth + 4){
-      target.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+      var rowRect = row.getBoundingClientRect();
+      var tRect = target.getBoundingClientRect();
+      if (tRect.left < rowRect.left + 8 || tRect.right > rowRect.right - 8){
+        var delta = (tRect.left - rowRect.left) - (row.clientWidth - tRect.width) / 2;
+        row.scrollBy({left: delta, behavior: "smooth"});
+      }
     }
   }
   links.forEach(function(a){
