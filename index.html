@@ -194,16 +194,24 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <div class="proj-head">
-        <span class="proj-pill" data-i18n="projPill">My Projects</span>
-        <h2><span data-i18n="projTitleMy">Featured</span> <span class="grad" data-i18n="projTitleGrad">Projects</span></h2>
-        <p data-i18n="projSubtitle">A collection of apps I've built with passion.</p>
-      </div>
-      <div class="proj-filters" role="group" aria-label="Project filters">
-        <button type="button" class="proj-filter" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
-        <button type="button" class="proj-filter" data-filter="mobile" aria-pressed="false" data-i18n="filterMobile">Mobile Apps</button>
-        <button type="button" class="proj-filter" data-filter="tools" aria-pressed="false" data-i18n="filterTools">Tools</button>
-        <button type="button" class="proj-filter" data-filter="others" aria-pressed="false" data-i18n="filterOthers">Others</button>
+      <div class="proj-hero-card reveal">
+        <span class="ph-glow" aria-hidden="true"></span>
+        <div class="ph-copy">
+          <span class="ph-line" aria-hidden="true"></span>
+          <h2><span data-i18n="projHero1">Turning Ideas Into</span> <span class="ph-grad" data-i18n="projHeroGrad">Apps.</span></h2>
+          <p data-i18n="projHeroDesc">Exploring creativity through mobile applications and meaningful digital experiences.</p>
+          <a class="ph-btn" href="#projGrid"><span data-i18n="exploreWork">Explore My Work</span><span class="ph-arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="ph-visual" aria-hidden="true">
+          <span class="ph-orbit"></span>
+          <span class="ph-shape ph-s1"></span><span class="ph-shape ph-s2"></span><span class="ph-shape ph-s3"></span>
+          <div class="ph-phone">
+            <span class="ph-notch"></span>
+            <svg class="ph-flutter" viewBox="0 0 24 24"><path fill="#54c5f8" d="M13.2 2 4 11.2l3.1 3.1L19.4 2z"/><path fill="#29b6f6" d="m10.6 13.7-3.5 3.5 3.1 3.1 3.5-3.5z"/><path fill="#01579b" d="M13.7 13.7 19.4 8l-2.8-2.8-5.7 5.7 2.8 2.8 5.7 5.7h-5.7z" opacity=".9"/></svg>
+            <span class="ph-wave"></span>
+          </div>
+          <span class="ph-shadow"></span>
+        </div>
       </div>
       <div id="projShowcase"></div>
     </div>
