@@ -195,15 +195,15 @@
   <section id="projects">
     <div class="wrap">
       <div class="proj-head">
-        <span class="proj-pill" data-i18n="projPill">🚀 My Projects</span>
-        <h2><span data-i18n="projTitleMy">My</span> <span class="grad" data-i18n="projTitleGrad">Projects</span></h2>
-        <p data-i18n="projSubtitle">A collection of mobile apps I've built with passion.</p>
+        <span class="proj-pill" data-i18n="projPill">My Projects</span>
+        <h2><span data-i18n="projTitleMy">Featured</span> <span class="grad" data-i18n="projTitleGrad">Projects</span></h2>
+        <p data-i18n="projSubtitle">A collection of apps I've built with passion.</p>
       </div>
       <div class="proj-filters" role="group" aria-label="Project filters">
         <button type="button" class="proj-filter" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
-        <button type="button" class="proj-filter" data-filter="flutter" aria-pressed="false">Flutter</button>
         <button type="button" class="proj-filter" data-filter="mobile" aria-pressed="false" data-i18n="filterMobile">Mobile Apps</button>
-        <button type="button" class="proj-filter" data-filter="uiux" aria-pressed="false">UI/UX</button>
+        <button type="button" class="proj-filter" data-filter="tools" aria-pressed="false" data-i18n="filterTools">Tools</button>
+        <button type="button" class="proj-filter" data-filter="others" aria-pressed="false" data-i18n="filterOthers">Others</button>
       </div>
       <div id="projShowcase"></div>
     </div>
@@ -367,7 +367,11 @@
     <button class="show-close" id="showClose" type="button" aria-label="Close project"><span aria-hidden="true">✕</span></button>
     <div class="show-stage" id="showStage">
       <div class="show-glow" aria-hidden="true"></div>
-      <div class="show-phone" id="showPhone"><img id="showImg" alt="" width="720" height="1280" decoding="async" /></div>
+      <div class="show-trio" id="showTrio">
+        <button type="button" class="trio-phone trio-side" id="trioPrev" aria-label="Previous screen"><img id="trioPrevImg" alt="" width="720" height="1280" decoding="async" /></button>
+        <div class="trio-phone trio-center" id="showPhone"><img id="showImg" alt="" width="720" height="1280" decoding="async" /></div>
+        <button type="button" class="trio-phone trio-side" id="trioNext" aria-label="Next screen"><img id="trioNextImg" alt="" width="720" height="1280" decoding="async" /></button>
+      </div>
       <button class="show-arrow show-prev" id="showPrev" type="button" aria-label="Previous screen"><span aria-hidden="true">‹</span></button>
       <button class="show-arrow show-next" id="showNext" type="button" aria-label="Next screen"><span aria-hidden="true">›</span></button>
       <p class="show-caption" id="showCaption" aria-live="polite"></p>

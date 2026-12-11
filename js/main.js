@@ -39,8 +39,8 @@ en:{
   projKicker:"// PROJECTS", projTitle:"Don't read about the apps. Walk through their real screens.",
   projSub:"Three project files, fanned out like a deck. Tap one to bring it to the front, then walk through its real screens below.",
   fileHint:"📁 Tap a file to open that project ↓",
-  projPill:"🚀 My Projects", projTitleMy:"My", projTitleGrad:"Projects", projSubtitle:"A collection of mobile apps I've built with passion. Tap any project to walk through its real screens.",
-  filterAll:"All", filterMobile:"Mobile Apps", featuredPill:"★ Featured Project", viewProject:"View Project", viewDetails:"View Details",
+  projPill:"My Projects", projTitleMy:"Featured", projTitleGrad:"Projects", projSubtitle:"A collection of apps I've built with passion.",
+  filterAll:"All", filterMobile:"Mobile Apps", filterTools:"Tools", filterOthers:"Others", catMobile:"📱 Mobile App", catUtility:"Utility App", viewAll:"View All Projects", featuredPill:"★ Featured Project", viewProject:"View Project", viewDetails:"View Details",
   metroSub:"Metro Made Easier", moreTitle:"More Projects", moreTag:"Stay Tuned!", moreDesc:"More exciting projects are coming soon…", exploreMore:"Explore More",
   showClose:"Close project", showPrev:"Previous screen", showNext:"Next screen",
   prev:"Back", next:"Next screen", viewCode:"View the code on GitHub",
@@ -101,8 +101,8 @@ ar:{
   projKicker:"// PROJECTS", projTitle:"متقراش عن التطبيقات… امشِ في شاشاتها الحقيقية.",
   projSub:"تلات فايلات مشاريع مفرودة جنب بعض. دوس على واحد ييجي قدام ويفتح، وبعدين امشِ في شاشاته الحقيقية تحت.",
   fileHint:"📁 دوس على فايل عشان تفتح المشروع ↓",
-  projPill:"🚀 مشاريعي", projTitleMy:"كل", projTitleGrad:"مشاريعي", projSubtitle:"مجموعة تطبيقات موبايل بنيتها بشغف. دوس على أي مشروع عشان تمشي في شاشاته الحقيقية.",
-  filterAll:"الكل", filterMobile:"تطبيقات موبايل", featuredPill:"★ المشروع المميز", viewProject:"شوف المشروع", viewDetails:"شوف التفاصيل",
+  projPill:"مشاريعي", projTitleMy:"أبرز", projTitleGrad:"مشاريعي", projSubtitle:"مجموعة تطبيقات بنيتها بشغف.",
+  filterAll:"الكل", filterMobile:"تطبيقات موبايل", filterTools:"أدوات", filterOthers:"أخرى", catMobile:"📱 تطبيق موبايل", catUtility:"تطبيق خدمي", viewAll:"شوف كل المشاريع", featuredPill:"★ المشروع المميز", viewProject:"شوف المشروع", viewDetails:"شوف التفاصيل",
   metroSub:"المترو بقى أسهل", moreTitle:"مشاريع جاية", moreTag:"استنّى الجديد!", moreDesc:"مشاريع جديدة جاية قريب…", exploreMore:"اكتشف أكتر",
   showClose:"اقفل المشروع", showPrev:"الشاشة اللي قبلها", showNext:"الشاشة اللي بعدها",
   prev:"رجوع", next:"الشاشة اللي بعدها", viewCode:"شوف الكود على GitHub",
@@ -294,9 +294,9 @@ var curProj = 0, curStep = 0, curFilter = "all";
 var $ = function(id){ return document.getElementById(id); };
 
 var CARD_META = {
-  styliq:  { cats:["flutter","mobile","uiux"], chips:["Flutter","BLoC / Cubit","AI"], icon:"👗" },
-  metro:   { cats:["flutter","mobile"],        chips:["Flutter","GPS","Location"],   icon:"🚇", title:"Cairo Metro" },
-  fitlife: { cats:["flutter","mobile","uiux"], chips:["Flutter","Workouts","Nutrition"], icon:"💪" }
+  styliq:  { cats:["mobile","tools"], chips:["Flutter","BLoC / Cubit","AI"], icon:"👗", cat:"catMobile" },
+  metro:   { cats:["mobile","tools"],        chips:["Flutter","GPS","Location"],   icon:"🚇", title:"Cairo Metro", cat:"catMobile" },
+  fitlife: { cats:["mobile","others"], chips:["Flutter","Workouts","Nutrition"], icon:"💪", cat:"catUtility" }
 };
 var GH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.7 1.297-.7 1.09 0 1.98.745 1.98.745a1.688 1.688 0 0 0 1.02 1.24c-.096.267-.333.56-.333.56-1.36 2.3.74 2.3.74 2.3 1.44.13 2.24-1.12 2.24-1.12.63-1.6 2.46-1.15 3.06-.87.1.68.37 1.15.67 1.42-2.35.26-4.82 1.17-4.82 5.22 0 1.16.42 2.11 1.1 2.85-.11.27-.48 1.36.1 2.83 0 0 .9.29 2.94-1.1a10.2 10.2 0 0 1 5.34 0c2.04 1.39 2.94 1.1 2.94 1.1.58-1.47.21-2.56.1-2.83.68-.74 1.1-1.69 1.1-2.85 0-4.05-2.47-4.96-4.83-5.22.38-.33.72-.97.72-1.96 0-1.42-.01-2.56-.01-2.91 0-.28.19-.62.7-.51 4.12.45 7.04 3.94 7.04 8.21 0 4.58-3.72 8.3-8.3 8.3"/></svg>';
 var HANGER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7a2 2 0 1 1 2-2"/><path d="M12 7v2.2L2.6 16.4A1.6 1.6 0 0 0 4 19h16a1.6 1.6 0 0 0 1.4-2.6L12 9.2"/></svg>';
@@ -309,49 +309,51 @@ function ghCircle(p){
   return '<a class="gh-circle" href="'+p.github+'" target="_blank" rel="noopener" aria-label="GitHub — '+p.name+'">'+GH_SVG+'</a>';
 }
 
+var EXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
+
 function renderProjects(){
   var f = PROJECTS[0], fm = CARD_META[f.id];
   var html = "";
-  /* featured StyliQ */
+  /* featured StyliQ: phones left, copy right */
   html += '<article class="feat-card" data-cats="'+fm.cats.join(" ")+'" data-open="0" style="--pc:'+f.color+'" tabindex="0" role="button" aria-label="'+L("Open the ","افتح مشروع ")+f.name+L(" project","")+'">'
+    + '<span class="card-ext" aria-hidden="true">'+EXT_SVG+'</span>'
+    + '<div class="feat-phones" aria-hidden="true"><span class="feat-blob"></span><span class="feat-orbit"></span>'
+    +   '<span class="phone-frame ph-a"><img src="'+f.steps[2].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></span>'
+    +   '<span class="phone-frame ph-b"><img src="'+f.steps[0].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></span>'
+    +   '<span class="feat-hanger">'+HANGER_SVG+'</span>'
+    + '</div>'
     + '<div class="feat-copy">'
-    +   '<span class="feat-badge">'+I18N[lang].featuredPill+'</span>'
+    +   '<span class="cat-pill">'+I18N[lang][fm.cat]+'</span>'
     +   '<h3>'+f.name+'</h3>'
-    +   '<p class="feat-tag">'+f.tag[lang]+'</p>'
     +   '<p class="feat-desc">'+f.desc[lang]+'</p>'
     +   chipRow(fm.chips)
-    +   '<div class="card-actions"><button type="button" class="btn-view" data-open="0">'+I18N[lang].viewProject+' →</button>'+ghCircle(f)+'</div>'
-    + '</div>'
-    + '<div class="feat-phones" aria-hidden="true"><span class="feat-orbit"></span>'
-    +   '<span class="phone-frame ph-a"><img src="'+f.steps[0].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></span>'
-    +   '<span class="phone-frame ph-b"><img src="'+f.steps[2].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></span>'
-    +   '<span class="feat-hanger">'+HANGER_SVG+'</span>'
+    +   '<div class="card-actions"><button type="button" class="btn-view" data-open="0">'+I18N[lang].viewDetails+' →</button>'
+    +   '<a class="gh-text" href="'+f.github+'" target="_blank" rel="noopener" aria-label="GitHub — '+f.name+'">'+GH_SVG+'<span>GitHub</span></a></div>'
     + '</div></article>';
-  /* cards: Metro, FitLife, More Projects */
+  /* horizontal cards: Metro, FitLife */
   html += '<div class="proj-cards">';
   [1,2].forEach(function(i){
     var p = PROJECTS[i], m = CARD_META[p.id];
-    var sub = p.id === "metro" ? I18N[lang].metroSub : p.tag[lang];
     html += '<article class="p-card" data-cats="'+m.cats.join(" ")+'" data-open="'+i+'" style="--pc:'+p.color+'" tabindex="0" role="button" aria-label="'+L("Open the ","افتح مشروع ")+p.name+L(" project","")+'">'
-      + '<div class="p-visual" aria-hidden="true"><span class="phone-frame"><img src="'+p.steps[0].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></span>'
-      +   '<span class="p-icon">'+m.icon+'</span></div>'
-      + '<div class="p-body"><h3>'+(m.title || p.name)+'</h3>'
-      +   '<p class="p-sub">'+sub+'</p>'
+      + '<span class="card-ext" aria-hidden="true">'+EXT_SVG+'</span>'
+      + '<div class="p-visual" aria-hidden="true"><span class="phone-frame"><img src="'+p.steps[0].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></span></div>'
+      + '<div class="p-body"><span class="cat-pill">'+I18N[lang][m.cat]+'</span>'
+      +   '<h3>'+(m.title || p.name)+'</h3>'
       +   '<p class="p-desc">'+p.desc[lang]+'</p>'
-      +   chipRow(m.chips)
-      +   '<div class="p-foot"><button type="button" class="link-view" data-open="'+i+'">'+I18N[lang].viewDetails+' →</button>'+ghCircle(p)+'</div>'
+      +   '<div class="p-foot"><button type="button" class="link-view" data-open="'+i+'">'+I18N[lang].viewDetails+' →</button>'
+      +   '<a class="gh-text" href="'+p.github+'" target="_blank" rel="noopener" aria-label="GitHub — '+p.name+'">'+GH_SVG+'<span>GitHub</span></a></div>'
       + '</div></article>';
   });
-  html += '<article class="p-card" data-cats="flutter" style="--pc:#056b9a">'
-    + '<div class="p-visual" aria-hidden="true"><div class="laptop"><div class="laptop-screen">'+FLUTTER_SVG+'</div><div class="laptop-base"></div></div>'
-    +   '<span class="p-icon">🚀</span></div>'
-    + '<div class="p-body"><h3>'+I18N[lang].moreTitle+'</h3>'
-    +   '<p class="p-sub">'+I18N[lang].moreTag+'</p>'
-    +   '<p class="p-desc">'+I18N[lang].moreDesc+'</p>'
-    +   chipRow(["Flutter","Dart"])
-    +   '<div class="p-foot"><a class="link-view" href="#contact" style="display:inline-flex;align-items:center">'+I18N[lang].exploreMore+' →</a></div>'
-    + '</div></article>';
   html += "</div>";
+  /* More Projects mini strip (Others) */
+  html += '<article class="more-strip" data-cats="others" style="--pc:#056b9a">'
+    + '<span class="more-icon" aria-hidden="true">🚀</span>'
+    + '<div class="more-copy"><h3>'+I18N[lang].moreTitle+' <span class="p-sub">· '+I18N[lang].moreTag+'</span></h3>'
+    + '<p class="p-desc">'+I18N[lang].moreDesc+'</p></div>'
+    + '<a class="link-view" href="#contact" style="display:inline-flex;align-items:center">'+I18N[lang].exploreMore+' →</a>'
+    + '</article>';
+  /* View All */
+  html += '<div class="view-all-wrap"><button type="button" class="btn-all" data-open="0">'+I18N[lang].viewAll+' →</button></div>';
   $("projShowcase").innerHTML = html;
   Array.prototype.forEach.call($("projShowcase").querySelectorAll("[data-open]"), function(el){
     el.addEventListener("click", function(e){
@@ -398,6 +400,11 @@ function renderShowcase(dir){
   var img = $("showImg");
   if (img.getAttribute("src") !== step.img) img.setAttribute("src", step.img);
   img.alt = step.alt[lang];
+  var n = p.steps.length;
+  $("trioPrevImg").setAttribute("src", p.steps[(curStep - 1 + n) % n].img);
+  $("trioNextImg").setAttribute("src", p.steps[(curStep + 1) % n].img);
+  $("trioPrev").setAttribute("aria-label", I18N[lang].showPrev);
+  $("trioNext").setAttribute("aria-label", I18N[lang].showNext);
   var phone = $("showPhone");
   phone.classList.remove("slide-next","slide-prev");
   if (dir){ void phone.offsetWidth; phone.classList.add(dir > 0 ? "slide-next" : "slide-prev"); }
@@ -459,6 +466,8 @@ function closeShowcase(){
 $("showClose").addEventListener("click", closeShowcase);
 $("projOverlay").querySelector("[data-show-close]").addEventListener("click", closeShowcase);
 $("showPrev").addEventListener("click", function(){ stepShowcase(-1); });
+$("trioPrev").addEventListener("click", function(){ stepShowcase(-1); });
+$("trioNext").addEventListener("click", function(){ stepShowcase(1); });
 $("showNext").addEventListener("click", function(){ stepShowcase(1); });
 $("showBack").addEventListener("click", function(){ if (curStep > 0){ curStep--; renderShowcase(-1); } });
 $("showNextBtn").addEventListener("click", function(){
