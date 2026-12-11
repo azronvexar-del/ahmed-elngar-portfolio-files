@@ -706,9 +706,12 @@ certLbPanel.addEventListener("touchend", function(e){
       last.split("").forEach(function(ch){ addSpan(ch, true, .045); });
     }
   }
-  /* rising particles inside the stage */
+  /* rising particles inside the stage — skipped on phones / coarse
+     pointers / data-saver so the intro never janks on mobile */
   var stage = intro.querySelector(".intro-stage");
-  if (stage && stage.animate){
+  var smallScreen = window.matchMedia && window.matchMedia("(max-width: 820px), (pointer: coarse)").matches;
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (stage && stage.animate && !smallScreen && !saveData){
     for (var i = 0; i < 22; i++){
       var pt = document.createElement("i");
       pt.className = "intro-particle";
@@ -800,6 +803,19 @@ certLbPanel.addEventListener("touchend", function(e){
       if (el){ el.setAttribute("data-spy", id); spy.observe(el); }
     });
   }
+})();
+
+/* pause decorative infinite animations while their section is offscreen */
+(function(){
+  if (!("IntersectionObserver" in window)) return;
+  var targets = [document.querySelector(".hero"), $("projects")].filter(Boolean);
+  if (!targets.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      en.target.classList.toggle("anim-offscreen", !en.isIntersecting);
+    });
+  }, {rootMargin:"120px 0px"});
+  targets.forEach(function(el){ io.observe(el); });
 })();
 
 applyLang();
