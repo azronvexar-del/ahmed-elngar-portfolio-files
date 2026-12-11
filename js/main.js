@@ -665,7 +665,9 @@ certLbPanel.addEventListener("touchend", function(e){
   stepCertLightbox((dx < 0) !== rtl ? 1 : -1);
 }, {passive:true});
 
-/* ---------------- intro (initial load only) ---------------- */
+/* ---------------- intro (initial load only) ----------------
+   iPhone 18 Pro style phone; runs once on load, never replays on
+   language/theme toggle (the overlay is removed when it finishes). */
 (function(){
   var intro = $("intro");
   if (!intro) return;
@@ -674,9 +676,57 @@ certLbPanel.addEventListener("touchend", function(e){
     document.body.classList.add("intro-done");
     return;
   }
+  /* name letter reveal (short name only; Arabic reveals word by word
+     so the letters stay connected) */
+  var nameEl = $("introName");
+  if (nameEl){
+    var brand = I18N[lang].brandName;
+    nameEl.setAttribute("aria-label", brand);
+    nameEl.innerHTML = "";
+    var delay = 1.45;
+    function addSpan(text, grad, step){
+      var sp = document.createElement("span");
+      sp.textContent = text;
+      if (grad) sp.className = "intro-grad";
+      sp.style.animationDelay = delay + "s";
+      delay += step;
+      nameEl.appendChild(sp);
+    }
+    if (lang === "ar"){
+      var words = brand.split(" ");
+      words.forEach(function(w, i){
+        if (i) nameEl.appendChild(document.createTextNode("\u00A0"));
+        addSpan(w, i === words.length - 1, .18);
+      });
+    } else {
+      var cut = brand.lastIndexOf(" ");
+      var prefix = cut > 0 ? brand.slice(0, cut + 1) : "";
+      var last = cut > 0 ? brand.slice(cut + 1) : brand;
+      prefix.split("").forEach(function(ch){ addSpan(ch === " " ? "\u00A0" : ch, false, .045); });
+      last.split("").forEach(function(ch){ addSpan(ch, true, .045); });
+    }
+  }
+  /* rising particles inside the stage */
+  var stage = intro.querySelector(".intro-stage");
+  if (stage && stage.animate){
+    for (var i = 0; i < 22; i++){
+      var pt = document.createElement("i");
+      pt.className = "intro-particle";
+      var size = 2 + Math.random() * 3.5;
+      pt.style.width = pt.style.height = size + "px";
+      pt.style.left = (15 + Math.random() * 70) + "%";
+      pt.style.top = (55 + Math.random() * 40) + "%";
+      stage.appendChild(pt);
+      pt.animate([
+        {opacity:0, transform:"translateY(0)"},
+        {opacity:.95, offset:.25},
+        {opacity:0, transform:"translateY(-" + (120 + Math.random() * 140) + "px) translateX(" + ((Math.random() - .5) * 60) + "px)"}
+      ], {duration:1800 + Math.random() * 1200, delay:700 + Math.random() * 900, easing:"ease-out", fill:"forwards"});
+    }
+  }
   document.body.classList.add("intro-lock");
   var done = false;
-  var timer = setTimeout(finish, 1900);
+  var timer = setTimeout(finish, 3150);
   function finish(){
     if (done) return;
     done = true;
@@ -685,7 +735,7 @@ certLbPanel.addEventListener("touchend", function(e){
     intro.classList.add("intro-leaving");
     document.body.classList.remove("intro-lock");
     document.body.classList.add("intro-done");
-    setTimeout(function(){ intro.remove(); }, 560);
+    setTimeout(function(){ intro.remove(); }, 650);
   }
   function onKey(e){
     e.stopPropagation();

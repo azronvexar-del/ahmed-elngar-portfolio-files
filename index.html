@@ -15,23 +15,19 @@
 <script src="js/main.js" defer></script>
 </head>
 <body>
-<div class="intro" id="intro">
+<div class="intro" id="intro" role="dialog" aria-label="Intro">
   <div class="intro-inner">
-    <div class="intro-phone" aria-hidden="true">
-      <svg viewBox="0 0 96 152" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="introGrad" x1="0" y1="0" x2="96" y2="152" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#056b9a" />
-            <stop offset="1" stop-color="#0f766e" />
-          </linearGradient>
-        </defs>
-        <rect class="intro-phone-outline" x="8" y="4" width="80" height="144" rx="20" fill="#ffffff" stroke="url(#introGrad)" stroke-width="2" />
-        <line class="intro-phone-notch" x1="39" y1="17" x2="57" y2="17" stroke="#9fb3c8" stroke-width="4" stroke-linecap="round" />
-        <line class="intro-phone-home" x1="39" y1="136" x2="57" y2="136" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
-      </svg>
-      <img class="intro-logo" src="assets/images/logo.png" alt="" width="76" height="76" />
+    <div class="intro-stage" aria-hidden="true">
+      <div class="intro-glow"></div>
+      <div class="intro-phone-wrap"><div class="intro-phone">
+        <span class="intro-btn intro-btn-action"></span><span class="intro-btn intro-btn-vol1"></span><span class="intro-btn intro-btn-vol2"></span><span class="intro-btn intro-btn-power"></span><span class="intro-btn intro-btn-cam"></span>
+        <div class="intro-screen"><span class="intro-island"></span><span class="intro-glare"></span><span class="intro-home-bar"></span></div>
+      </div></div>
+      <div class="intro-floor"></div>
+      <div class="intro-orbit"></div>
+      <img class="intro-logo" src="assets/images/logo.png" alt="" width="104" height="104" />
     </div>
-    <p class="intro-name" data-i18n="brandName">Ahmed M Elngar</p>
+    <p class="intro-name" id="introName" aria-label="Ahmed M Elngar">Ahmed M <span class="intro-grad">Elngar</span></p>
     <p class="intro-role"><span data-i18n="introRole">Flutter Developer</span></p>
     <div class="intro-progress" aria-hidden="true"><i></i></div>
   </div>
