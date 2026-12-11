@@ -68,7 +68,7 @@ en:{
   train3T:"Business Information Systems — Modern Academy Maadi",
   train3B:"Class of 2027. The systems side of software: how apps fit into real business processes.",
   trainStudy:"4th year",
-  navEdu:"College", navCred:"Certificates", navContact:"Contact",
+  navHome:"Home", navEdu:"College", navCred:"Credentials", navContact:"Contact",
   eduKicker:"// COLLEGE", eduTitle:"My College", eduName:"Modern Academy Maadi", eduDesc:"A private higher-education institution in Maadi, Cairo.", eduChip1:"Business Information Systems",
   eduDegree:"Bachelor of Business Information Systems (BIS)", eduPlace:"Maadi, Cairo",
   eduClass:"Class of 2027", eduNow:"Currently studying here",
@@ -130,7 +130,7 @@ ar:{
   train3T:"نظم معلومات الأعمال — الأكاديمية الحديثة بالمعادي",
   train3B:"دفعة ٢٠٢٧. الجانب النظامي للبرمجيات: إزاي التطبيقات بتخدم عمليات شغل حقيقية.",
   trainStudy:"سنة رابعة",
-  navEdu:"الكلية", navCred:"الشهادات", navContact:"تواصل",
+  navHome:"الرئيسية", navEdu:"الكلية", navCred:"الشهادات", navContact:"تواصل",
   eduKicker:"// COLLEGE", eduTitle:"كليتي", eduName:"Modern Academy Maadi", eduDesc:"مؤسسة تعليم عالٍ خاصة في المعادي بالقاهرة.", eduChip1:"نظم معلومات الأعمال",
   eduDegree:"بكالوريوس نظم معلومات الأعمال (BIS)", eduPlace:"المعادي، القاهرة",
   eduClass:"خريج 2027", eduNow:"أدرس بها حاليًا",
@@ -691,6 +691,63 @@ certLbPanel.addEventListener("touchend", function(e){
   }
   intro.addEventListener("pointerdown", finish);
   document.addEventListener("keydown", onKey, true);
+})();
+
+
+/* ---------------- scroll progress bar + nav scrollspy ---------------- */
+(function(){
+  var bar = $("scrollProgress");
+  var ticking = false;
+  function updateProgress(){
+    ticking = false;
+    if (!bar) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = "scaleX(" + p + ")";
+  }
+  function requestProgress(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(updateProgress); }
+  }
+  window.addEventListener("scroll", requestProgress, {passive:true});
+  window.addEventListener("resize", requestProgress, {passive:true});
+  updateProgress();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
+  var linkById = {};
+  links.forEach(function(a){ linkById[a.getAttribute("href").slice(1)] = a; });
+  function setActive(id){
+    var target = linkById[id];
+    if (!target || target.classList.contains("is-active")) return;
+    links.forEach(function(a){
+      a.classList.toggle("is-active", a === target);
+      if (a === target) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+    /* keep the active pill visible in the scrollable mobile row */
+    var row = target.parentElement;
+    if (row && row.scrollWidth > row.clientWidth + 4){
+      target.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+    }
+  }
+  links.forEach(function(a){
+    a.addEventListener("click", function(){ setActive(a.getAttribute("href").slice(1)); });
+  });
+  /* process/training have no nav item: keep the nearest nav section lit */
+  var spyMap = {top:"top", education:"education", credentials:"credentials",
+                projects:"projects", process:"projects", skills:"skills",
+                training:"skills", contact:"contact"};
+  if ("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) setActive(spyMap[en.target.getAttribute("data-spy")] || "top");
+      });
+    }, {rootMargin:"-38% 0px -55% 0px", threshold:0});
+    Object.keys(spyMap).forEach(function(id){
+      var el = id === "top" ? document.querySelector(".hero") : $(id);
+      if (el){ el.setAttribute("data-spy", id); spy.observe(el); }
+    });
+  }
 })();
 
 applyLang();
