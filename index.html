@@ -168,83 +168,106 @@ html[dir="rtl"] .sec-head .kicker{font-family:inherit;letter-spacing:0}
 .sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;margin:10px 0 12px}
 .sec-head p{color:var(--muted);font-size:1.04rem}
 
-/* ---------- projects / journey with real screens ---------- */
-.proj-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
-.proj-tab{display:flex;align-items:center;gap:11px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:16px;padding:12px 18px;font-weight:800;font-size:1rem;min-height:56px;transition:border-color .15s ease,color .15s ease}
-.proj-tab .swatch{width:14px;height:14px;border-radius:5px;flex:none}
-.proj-tab small{display:block;font-weight:600;font-size:.74rem;color:var(--faint);text-align:start}
-.proj-tab[aria-selected="true"]{color:var(--ink);border-color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,var(--panel))}
 
-/* ---------- projects as a stack of files/folders ---------- */
-.file-hint{color:var(--faint);font-size:.92rem;font-weight:700;margin:-18px 0 8px}
-.proj-files{position:relative;height:372px;max-width:960px;margin:26px auto 52px}
-#journey{scroll-margin-top:92px}
-.file-card{
-  --tx:0px;--ty:0px;--rot:0deg;--sc:1;
-  position:absolute;top:30px;width:min(520px,56%);min-height:238px;
-  display:flex;gap:20px;align-items:stretch;text-align:start;
-  padding:26px 24px 22px;color:var(--ink);
-  border:1px solid color-mix(in srgb,var(--pc) 55%,var(--line2));
-  border-radius:8px 20px 20px 20px;
+/* ---------- projects showcase (featured + cards, dark navy/teal) ---------- */
+#projects{position:relative;overflow:hidden}
+#projects::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(620px 380px at 88% 2%,rgba(56,189,248,.13),transparent 65%),
+  radial-gradient(560px 420px at 4% 34%,rgba(20,216,196,.10),transparent 65%)}
+#projects .wrap{position:relative}
+.proj-head{text-align:center;max-width:44rem;margin:0 auto 30px}
+.proj-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(20,216,196,.45);background:rgba(20,216,196,.10);color:#7df0df;border-radius:999px;padding:8px 18px;font-weight:800;font-size:.92rem}
+.proj-head h2{font-size:clamp(2.4rem,6vw,3.7rem);font-weight:800;margin:18px 0 10px}
+.proj-head h2 .grad{background:linear-gradient(92deg,var(--cyan),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.proj-head p{color:var(--muted);font-size:1.08rem}
+.proj-head p::after{content:"";display:block;width:120px;height:4px;border-radius:99px;margin:14px auto 0;background:linear-gradient(90deg,var(--cyan),var(--teal))}
+.proj-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:fit-content;max-width:100%;margin:0 auto 36px;padding:6px;border:1px solid var(--line2);border-radius:999px;background:rgba(13,23,38,.75)}
+.proj-filter{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:10px 22px;font-weight:800;font-size:.94rem;min-height:44px;transition:background .2s,color .2s}
+.proj-filter:hover{color:var(--ink)}
+.proj-filter[aria-pressed="true"]{background:linear-gradient(135deg,var(--cyan),var(--teal));color:#03211d}
+.feat-card{position:relative;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;gap:24px;align-items:center;
+  border:1px solid rgba(56,189,248,.35);border-radius:34px;padding:44px 46px;margin-bottom:24px;
   background:
-    repeating-linear-gradient(180deg,transparent 0 27px,rgba(148,197,255,.055) 27px 28px),
-    linear-gradient(155deg,color-mix(in srgb,var(--pc) 20%,var(--panel2)),var(--panel) 62%);
-  box-shadow:0 22px 44px rgba(0,0,0,.42);
-  transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(var(--sc));
-  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,opacity .3s ease,border-color .3s ease;
-  opacity:.86;
+    radial-gradient(520px 360px at 88% 18%,rgba(56,189,248,.28),transparent 62%),
+    radial-gradient(460px 380px at 72% 95%,rgba(20,216,196,.22),transparent 62%),
+    linear-gradient(140deg,#10233c,#0a1626 58%,#0b1e2e);
+  box-shadow:0 34px 70px rgba(0,0,0,.45);transition:opacity .3s,filter .3s,border-color .3s}
+.feat-card::before{content:"";position:absolute;width:460px;height:460px;border-radius:46% 54% 58% 42%/48% 44% 56% 52%;
+  inset-inline-end:-90px;top:-150px;background:linear-gradient(140deg,rgba(56,189,248,.30),rgba(20,216,196,.16));pointer-events:none}
+.feat-card::after{content:"";position:absolute;width:340px;height:340px;border:1.5px solid rgba(125,240,223,.35);border-radius:50%;
+  inset-inline-end:6%;bottom:-190px;pointer-events:none}
+.feat-copy{position:relative;z-index:2}
+.feat-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(238,246,255,.10);border:1px solid var(--line2);border-radius:999px;padding:7px 16px;font-weight:800;font-size:.88rem;color:#bfe9ff}
+.feat-copy h3{font-size:clamp(2.3rem,5vw,3.4rem);font-weight:800;margin:18px 0 4px}
+.feat-sub{color:var(--teal);font-weight:800;font-size:1.18rem}
+.feat-desc{color:var(--muted);margin-top:14px;max-width:27rem;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:.8rem;font-weight:800;color:#cfe2f5;border:1px solid var(--line2);background:rgba(6,11,18,.38);border-radius:999px;padding:6px 13px}
+.card-actions{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.view-btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:.96rem;color:#03211d;background:linear-gradient(135deg,var(--cyan),var(--teal));transition:transform .15s}
+.view-btn:hover{transform:translateY(-2px)}
+.view-btn .arr{display:inline-block}
+html[dir="rtl"] .view-btn .arr{transform:scaleX(-1)}
+.gh-btn{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1px solid var(--line2);background:rgba(238,246,255,.07);color:var(--ink);transition:border-color .2s,color .2s}
+.gh-btn:hover{border-color:var(--teal);color:var(--teal)}
+.gh-btn svg{width:23px;height:23px;fill:currentColor}
+.feat-phones{position:relative;z-index:2;min-height:460px}
+.phone{position:absolute;width:212px;border-radius:34px;padding:9px;background:#0a0f16;border:1px solid rgba(148,197,255,.35);box-shadow:0 36px 64px rgba(0,0,0,.6)}
+.phone::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:64px;height:16px;border-radius:99px;background:#0a0f16;z-index:2}
+.phone img{display:block;width:100%;height:auto;aspect-ratio:720/1280;object-fit:cover;border-radius:26px}
+.phone-a{inset-inline-start:6%;top:8px;transform:rotate(-7deg);z-index:2}
+.phone-b{inset-inline-end:2%;top:44px;transform:rotate(6deg)}
+.hanger-badge{position:absolute;z-index:3;top:0;inset-inline-end:0;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;
+  background:rgba(13,23,38,.92);border:1px solid rgba(20,216,196,.5);box-shadow:0 18px 36px rgba(0,0,0,.5);animation:hvFloat 5.5s ease-in-out infinite alternate}
+.hanger-badge svg{width:32px;height:32px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.proj-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:56px}
+.p-card{position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:28px;background:linear-gradient(165deg,var(--panel2),var(--panel) 65%);box-shadow:0 24px 48px rgba(0,0,0,.38);transition:opacity .3s,filter .3s,border-color .3s,transform .25s}
+.p-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--pc) 65%,var(--line2))}
+.p-visual{position:relative;height:238px;overflow:hidden;flex:none;
+  background:radial-gradient(340px 220px at 50% 30%,color-mix(in srgb,var(--pc) 34%,transparent),transparent 68%),linear-gradient(150deg,#12263f,#0a1626)}
+.p-visual::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--pc) 40%,transparent);inset-inline-end:-70px;top:-110px}
+.p-phone{position:absolute;left:50%;top:26px;width:132px;transform:translateX(-50%) rotate(-8deg);border-radius:24px;padding:6px;background:#0a0f16;border:1px solid rgba(148,197,255,.35);box-shadow:0 28px 48px rgba(0,0,0,.55);z-index:1}
+.p-phone img{display:block;width:100%;height:auto;aspect-ratio:720/1280;object-fit:cover;border-radius:18px}
+.p-icon{position:absolute;z-index:2;bottom:16px;inset-inline-start:22px;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#08131f;background:linear-gradient(140deg,color-mix(in srgb,var(--pc) 78%,#fff),var(--pc));border:3px solid var(--panel);box-shadow:0 16px 32px rgba(0,0,0,.45)}
+.p-icon svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p-icon svg.fill{fill:currentColor;stroke:none}
+.p-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.p-body h3{font-size:1.42rem;font-weight:800}
+.p-sub{color:color-mix(in srgb,var(--pc) 82%,#fff);font-weight:800;margin-top:2px}
+.p-desc{color:var(--muted);font-size:.95rem;margin-top:10px}
+.p-body .chips{margin-top:16px}
+.p-body .chips span{font-size:.74rem;padding:5px 11px}
+.p-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px}
+.details-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:8px 0;font-weight:800;font-size:.96rem;color:var(--teal)}
+.details-btn:hover{text-decoration:underline}
+html[dir="rtl"] .details-btn .arr{transform:scaleX(-1)}
+.p-actions .gh-btn{width:44px;height:44px}
+.p-actions .gh-btn svg{width:20px;height:20px}
+.laptop{position:absolute;z-index:1;left:50%;top:44px;transform:translateX(-50%) rotate(-3deg);width:230px}
+.laptop-screen{border-radius:14px 14px 4px 4px;border:1px solid rgba(148,197,255,.4);background:linear-gradient(150deg,#0d2b45,#081827);aspect-ratio:16/10;display:grid;place-items:center;box-shadow:0 28px 48px rgba(0,0,0,.55)}
+.laptop-screen svg{width:64px;height:64px}
+.laptop-base{height:12px;margin:0 -16px;border-radius:4px 4px 14px 14px;background:linear-gradient(180deg,#33475f,#16263a);box-shadow:0 18px 30px rgba(0,0,0,.5)}
+.is-dim{opacity:.34;filter:grayscale(.55)}
+.is-match{border-color:rgba(20,216,196,.65)}
+#journey{scroll-margin-top:92px}
+@media(max-width:960px){
+  .feat-card{grid-template-columns:1fr;padding:36px 30px}
+  .feat-phones{min-height:440px;max-width:480px;width:100%;margin:0 auto}
+  .proj-cards{grid-template-columns:1fr 1fr}
+  .p-card:last-child{grid-column:1/-1}
 }
-/* folder tab sticking out of the top of each file */
-.file-card::before{
-  content:attr(data-file);position:absolute;top:-27px;inset-inline-start:16px;height:27px;
-  display:flex;align-items:center;padding:0 16px;
-  font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.02em;color:#0a1420;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 82%,#fff),var(--pc));
-  border-radius:11px 14px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.25);
+@media(max-width:620px){
+  .proj-cards{grid-template-columns:1fr}
+  .p-card:last-child{grid-column:auto}
+  .feat-card{padding:30px 22px;border-radius:26px}
+  .feat-phones{min-height:380px}
+  .phone{width:168px}
+  .phone-a{inset-inline-start:0}
+  .phone-b{inset-inline-end:0;top:52px}
+  .hanger-badge{width:52px;height:52px}
+  .proj-filter{padding:10px 15px;font-size:.88rem}
 }
-/* inner paper edge */
-.file-card::after{content:"";position:absolute;inset:9px;border:1px dashed color-mix(in srgb,var(--pc) 38%,transparent);border-radius:6px 14px 14px 14px;pointer-events:none}
-.file-card:nth-child(1){inset-inline-start:0;--ty:24px;--rot:-4deg;z-index:1}
-.file-card:nth-child(2){inset-inline-start:22%;--ty:2px;--rot:1.6deg;z-index:2}
-.file-card:nth-child(3){inset-inline-start:44%;--ty:24px;--rot:4deg;z-index:1}
-.file-card:hover,.file-card:focus-visible{z-index:6;--ty:-8px;--rot:0deg;opacity:1}
-.file-card[aria-selected="true"]{
-  z-index:5;--ty:-14px;--rot:0deg;--sc:1.03;opacity:1;
-  border-color:var(--pc);
-  box-shadow:0 34px 64px rgba(0,0,0,.55),0 0 0 1px var(--pc),0 18px 44px color-mix(in srgb,var(--pc) 28%,transparent);
-}
-@keyframes fileOpen{
-  from{transform:translate(var(--tx),calc(var(--ty) + 26px)) rotate(var(--rot)) scale(.96)}
-  to{transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(var(--sc))}
-}
-.file-card.is-opening{animation:fileOpen .55s cubic-bezier(.22,1,.36,1)}
-.file-main{display:flex;flex-direction:column;gap:7px;min-width:0;flex:1}
-.file-meta{font-family:var(--mono);font-size:.74rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px}
-.file-meta .dotsep{color:var(--pc)}
-.file-name{font-size:1.72rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
-.file-tag{color:var(--muted);font-weight:700;font-size:.95rem}
-.file-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.file-stack span{font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 9px;background:rgba(6,11,18,.35)}
-.file-open{margin-top:auto;padding-top:12px;font-weight:800;font-size:.9rem;color:var(--pc)}
-.file-thumb{flex:none;width:104px;align-self:center;border-radius:14px;border:1px solid color-mix(in srgb,var(--pc) 55%,var(--line2));box-shadow:0 14px 30px rgba(0,0,0,.45);overflow:hidden;background:var(--panel2)}
-.file-thumb img{display:block;width:100%;height:auto;aspect-ratio:720/1280;object-fit:cover}
-@media(max-width:760px){
-  .proj-files{height:438px;margin-bottom:44px}
-  .file-card{width:84%;min-height:252px;padding:22px 18px 18px;gap:14px}
-  .file-card:nth-child(1){inset-inline-start:0;--ty:34px;--rot:-3deg}
-  .file-card:nth-child(2){inset-inline-start:8%;--ty:8px;--rot:1.2deg}
-  .file-card:nth-child(3){inset-inline-start:16%;--ty:34px;--rot:3deg}
-  .file-card:hover,.file-card:focus-visible{--ty:-4px}
-  .file-card[aria-selected="true"]{--ty:-10px}
-  .file-name{font-size:1.42rem}
-  .file-thumb{width:78px}
-}
-@media(max-width:400px){
-  .file-thumb{display:none}
-  .file-card{width:88%}
-  .file-card:nth-child(2){inset-inline-start:6%}
-  .file-card:nth-child(3){inset-inline-start:12%}
-}
+
 .journey{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start}
 .journey-stage{position:sticky;top:96px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .shot-wrap{position:relative}
@@ -523,14 +546,20 @@ body.intro-done .hero-grid>.hero-visual{animation-name:intro-hero-in-done;animat
   <!-- PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker" data-i18n="projKicker">Projects · Real screens</span>
-        <h2 data-i18n="projTitle">Don't read about the apps. Walk through their real screens.</h2>
-        <p data-i18n="projSub">Three project files, stacked on top of each other. Tap one to open it, then walk through its real screens below.</p>
+      <div class="proj-head">
+        <span class="proj-pill" data-i18n="projPill">🚀 My Projects</span>
+        <h2><span data-i18n="projTitleMy">My</span> <span class="grad" data-i18n="projTitleGrad">Projects</span></h2>
+        <p data-i18n="projSub">A collection of mobile apps I've built with passion.</p>
       </div>
 
-      <p class="file-hint" data-i18n="fileHint">📁 Tap a file to open that project ↓</p>
-      <div class="proj-files" id="projTabs" role="tablist" aria-label="Projects"></div>
+      <div class="proj-filters" role="group" aria-label="Project filters">
+        <button type="button" class="proj-filter" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+        <button type="button" class="proj-filter" data-filter="flutter" aria-pressed="false">Flutter</button>
+        <button type="button" class="proj-filter" data-filter="mobile" aria-pressed="false" data-i18n="filterMobile">Mobile Apps</button>
+        <button type="button" class="proj-filter" data-filter="uiux" aria-pressed="false">UI/UX</button>
+      </div>
+
+      <div id="projShowcase"></div>
 
       <div class="journey" id="journey">
         <div class="journey-stage">
@@ -739,9 +768,12 @@ en:{
   hvSynced:"auth & cloud", hvOnDevice:"on-device",
   proof1:"screens in the StyliQ graduation app", proof2:"Flutter apps built end to end",
   proof3:"cross-platform Flutter training, completed", proof4:"Cubit state · Firebase · SQLite data layer",
-  projKicker:"Projects · Real screens", projTitle:"Don't read about the apps. Walk through their real screens.",
-  projSub:"Three project files, stacked on top of each other. Tap one to open it, then walk through its real screens below.",
-  fileHint:"📁 Tap a file to open that project ↓",
+  projPill:"🚀 My Projects", projTitleMy:"My", projTitleGrad:"Projects",
+  projSub:"A collection of mobile apps I've built with passion.",
+  filterAll:"All", filterMobile:"Mobile Apps",
+  featuredPill:"★ Featured Project", viewProject:"View Project", viewDetails:"View Details",
+  exploreMore:"Explore More", moreTitle:"More Projects", moreSub:"Stay Tuned!",
+  moreDesc:"More exciting projects are coming soon — the next Flutter app is already on the bench.",
   prev:"Back", next:"Next screen", viewCode:"View the code on GitHub",
   procKicker:"How I build", procTitle:"From user flow to a polished app",
   procSub:"The same order I followed on StyliQ, Metro and FitLife — screens first, structure underneath, polish last.",
@@ -786,9 +818,12 @@ ar:{
   hvSynced:"دخول وسحابة", hvOnDevice:"على الجهاز",
   proof1:"شاشة في تطبيق التخرج StyliQ", proof2:"تطبيقات Flutter اتبنت من الأول للآخر",
   proof3:"تدريب Flutter متعدد المنصات — مكتمل", proof4:"حالة Cubit · Firebase · SQLite",
-  projKicker:"المشاريع · شاشات حقيقية", projTitle:"متقراش عن التطبيقات… امشِ في شاشاتها الحقيقية.",
-  projSub:"تلات فايلات مشاريع فوق بعض. دوس على واحد يفتح، وبعدين امشِ في شاشاته الحقيقية تحت.",
-  fileHint:"📁 دوس على فايل عشان تفتح المشروع ↓",
+  projPill:"🚀 مشاريعي", projTitleMy:"كل", projTitleGrad:"مشاريعي",
+  projSub:"مجموعة تطبيقات موبايل بنيتها بشغف.",
+  filterAll:"الكل", filterMobile:"تطبيقات موبايل",
+  featuredPill:"★ المشروع المميز", viewProject:"شوف المشروع", viewDetails:"شوف التفاصيل",
+  exploreMore:"اكتشف أكتر", moreTitle:"مشاريع أكتر", moreSub:"استنى اللي جاي!",
+  moreDesc:"مشاريع أحلى جاية قريب — تطبيق Flutter الجاي بيتحضّر دلوقتي.",
   prev:"رجوع", next:"الشاشة اللي بعدها", viewCode:"شوف الكود على GitHub",
   procKicker:"طريقة شغلي", procTitle:"من رحلة المستخدم لتطبيق جاهز",
   procSub:"نفس الترتيب اللي مشيت بيه في StyliQ وMetro وFitLife — الشاشات الأول، والبنية تحتها، واللمسات الأخيرة في الآخر.",
@@ -948,52 +983,115 @@ var PROJECTS = [
 var curProj = 0, curStep = 0;
 var $ = function(id){ return document.getElementById(id); };
 
-var openingProj = -1;
-function renderTabs(){
-  $("projTabs").innerHTML = PROJECTS.map(function(p, i){
-    var active = i === curProj;
-    return '<button type="button" role="tab" class="file-card'+(i===openingProj ? " is-opening" : "")+'"'
-      + ' data-proj="'+i+'" data-file="'+p.id+'.app" aria-selected="'+active+'" aria-controls="journey"'
-      + ' aria-label="'+L("Open the ", "افتح مشروع ")+p.name+L(" project", "")+'" style="--pc:'+p.color+'">'
-      + '<span class="file-main">'
-      +   '<span class="file-meta"><span dir="ltr">'+p.id+'.app</span><span class="dotsep">●</span>'
-      +     '<span>'+p.steps.length+" "+L("real screens", "شاشات حقيقية")+'</span><span class="dotsep">●</span>'
-      +     '<span>Flutter</span></span>'
-      +   '<span class="file-name">'+p.name+'</span>'
-      +   '<span class="file-tag">'+p.tag[lang]+'</span>'
-      +   '<span class="file-stack">'+p.stack.slice(0,3).map(function(x){ return "<span>"+x+"</span>"; }).join("")+'</span>'
-      +   '<span class="file-open">'+(active ? L("● Now open below ↓", "● مفتوح تحت دلوقتي ↓") : L("Open this file ↓", "افتح الفايل ده ↓"))+'</span>'
-      + '</span>'
-      + '<span class="file-thumb" aria-hidden="true"><img src="'+p.steps[0].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></span>'
-      + '</button>';
-  }).join("");
-  Array.prototype.forEach.call($("projTabs").children, function(btn){
+
+/* ---------------- projects showcase (featured + cards) ---------------- */
+var curFilter = "all";
+var GH_PATH = "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z";
+var SHOWCASE = [
+  { cats:["all","flutter","mobile","uiux"], chips:["Flutter","BLoC / Cubit","AI"] },
+  { cats:["all","flutter","mobile"], name:{en:"Cairo Metro",ar:"مترو القاهرة"},
+    sub:{en:"Metro Made Easier",ar:"المترو بقى أسهل"}, chips:["Flutter","GPS","Location"] },
+  { cats:["all","flutter","mobile","uiux"], chips:["Flutter","Workouts","Nutrition"] }
+];
+var MORE_CATS = ["all","flutter"];
+function ghBtn(url, name){
+  return '<a class="gh-btn" href="'+url+'" target="_blank" rel="noopener" aria-label="GitHub — '+name+'">'
+    + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+GH_PATH+'"/></svg></a>';
+}
+function chipsHtml(list){ return '<div class="chips">'+list.map(function(c){return "<span>"+c+"</span>";}).join("")+"</div>"; }
+function matchCls(cats){
+  if (curFilter === "all") return "";
+  return cats.indexOf(curFilter) > -1 ? " is-match" : " is-dim";
+}
+var ICONS = {
+  metro:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2"/><circle cx="9" cy="13.5" r=".6" fill="currentColor"/><circle cx="15" cy="13.5" r=".6" fill="currentColor"/></svg>',
+  fit:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>',
+  flutter:'<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.9 2 4.6 11.3l2.8 2.8L19.9 2h-6zM13.9 11.2 9.5 15.6l4.4 4.4h6l-4.4-4.4 4.4-4.4h-6z"/></svg>',
+  hanger:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a2 2 0 1 1 2-2"/><path d="M12 7v3M12 10 3.5 16.5A1.6 1.6 0 0 0 5.4 19h13.2a1.6 1.6 0 0 0 1.9-2.5L12 10z"/></svg>'
+};
+var showcaseKey = "";
+function renderShowcase(){
+  var key = lang + "|" + curFilter;
+  if (key === showcaseKey && $("projShowcase").innerHTML) return;
+  showcaseKey = key;
+  var f = PROJECTS[0], fm = SHOWCASE[0];
+  var html = '<article class="feat-card'+matchCls(fm.cats)+'" style="--pc:'+f.color+'">'
+    + '<div class="feat-copy">'
+    +   '<span class="feat-badge">'+I18N[lang].featuredPill+'</span>'
+    +   '<h3>'+f.name+'</h3>'
+    +   '<p class="feat-sub">'+f.tag[lang]+'</p>'
+    +   '<p class="feat-desc">'+f.desc[lang]+'</p>'
+    +   chipsHtml(fm.chips)
+    +   '<div class="card-actions"><button type="button" class="view-btn" data-open="0">'
+    +     I18N[lang].viewProject+' <span class="arr" aria-hidden="true">→</span></button>'
+    +     ghBtn(f.github, f.name)+'</div>'
+    + '</div>'
+    + '<div class="feat-phones" aria-hidden="true">'
+    +   '<div class="phone phone-a"><img src="'+f.steps[0].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></div>'
+    +   '<div class="phone phone-b"><img src="'+f.steps[2].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></div>'
+    +   '<span class="hanger-badge">'+ICONS.hanger+'</span>'
+    + '</div></article>';
+
+  html += '<div class="proj-cards">';
+  [1,2].forEach(function(i){
+    var p = PROJECTS[i], m = SHOWCASE[i];
+    var name = m.name ? m.name[lang] : p.name;
+    var sub = m.sub ? m.sub[lang] : p.tag[lang];
+    html += '<article class="p-card'+matchCls(m.cats)+'" style="--pc:'+p.color+'">'
+      + '<div class="p-visual" aria-hidden="true">'
+      +   '<div class="p-phone"><img src="'+p.steps[0].img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></div>'
+      +   '<span class="p-icon">'+(i===1 ? ICONS.metro : ICONS.fit)+'</span></div>'
+      + '<div class="p-body"><h3>'+name+'</h3><p class="p-sub">'+sub+'</p>'
+      +   '<p class="p-desc">'+p.desc[lang]+'</p>'
+      +   chipsHtml(m.chips)
+      +   '<div class="p-actions"><button type="button" class="details-btn" data-open="'+i+'">'
+      +     I18N[lang].viewDetails+' <span class="arr" aria-hidden="true">→</span></button>'
+      +     ghBtn(p.github, name)+'</div>'
+      + '</div></article>';
+  });
+  html += '<article class="p-card'+matchCls(MORE_CATS)+'" style="--pc:#38bdf8">'
+    + '<div class="p-visual" aria-hidden="true">'
+    +   '<div class="laptop"><div class="laptop-screen"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="flGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#14d8c4"/></linearGradient></defs><path fill="url(#flGrad)" d="M13.9 2 4.6 11.3l2.8 2.8L19.9 2h-6zM13.9 11.2 9.5 15.6l4.4 4.4h6l-4.4-4.4 4.4-4.4h-6z"/></svg></div><div class="laptop-base"></div></div>'
+    +   '<span class="p-icon">'+ICONS.flutter+'</span></div>'
+    + '<div class="p-body"><h3>'+I18N[lang].moreTitle+'</h3><p class="p-sub">'+I18N[lang].moreSub+'</p>'
+    +   '<p class="p-desc">'+I18N[lang].moreDesc+'</p>'
+    +   chipsHtml(["Flutter","Dart","Android & iOS"])
+    +   '<div class="p-actions"><a class="view-btn" href="#contact">'+I18N[lang].exploreMore+' <span class="arr" aria-hidden="true">→</span></a></div>'
+    + '</div></article>';
+  html += '</div>';
+
+  $("projShowcase").innerHTML = html;
+  Array.prototype.forEach.call($("projShowcase").querySelectorAll("[data-open]"), function(btn){
     btn.addEventListener("click", function(){
-      curProj = parseInt(btn.getAttribute("data-proj"), 10);
-      curStep = 0;
-      openingProj = curProj;
-      renderJourney();
-      /* keep keyboard focus on the re-rendered file, then go to the project */
-      var fresh = $("projTabs").children[curProj];
-      if (fresh) fresh.focus({preventScroll:true});
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.requestAnimationFrame(function(){
-        $("journey").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
-      });
-      window.setTimeout(function(){
-        openingProj = -1;
-        var el = $("projTabs").children[curProj];
-        if (el) el.classList.remove("is-opening");
-      }, 650);
+      openProject(parseInt(btn.getAttribute("data-open"), 10));
     });
   });
 }
+function openProject(i){
+  curProj = i; curStep = 0;
+  renderJourney();
+  var fresh = $("projShowcase").querySelector('[data-open="'+i+'"]');
+  if (fresh) fresh.focus({preventScroll:true});
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.requestAnimationFrame(function(){
+    $("journey").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".proj-filter"), function(btn){
+  btn.addEventListener("click", function(){
+    curFilter = btn.getAttribute("data-filter");
+    Array.prototype.forEach.call(document.querySelectorAll(".proj-filter"), function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderShowcase();
+  });
+});
 
 function renderJourney(){
   var p = PROJECTS[curProj];
   var step = p.steps[curStep];
   $("journey").style.setProperty("--pc", p.color);
-  renderTabs();
+  renderShowcase();
   $("projName").textContent = p.name;
   $("projTag").textContent = p.tag[lang];
   $("projDesc").textContent = p.desc[lang];
