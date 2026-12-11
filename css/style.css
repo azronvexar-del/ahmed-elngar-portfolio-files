@@ -995,28 +995,47 @@ html[data-theme="light"] .show-stage{background:linear-gradient(135deg,#63bff0 0
 html[dir="rtl"] .ph-arrow{display:inline-block;transform:scaleX(-1)}
 html[dir="rtl"] .ph-btn:hover .ph-arrow{transform:scaleX(-1) translateX(4px)}
 .ph-arrow{transition:transform .2s ease}
-.ph-visual{position:relative;z-index:1;min-height:380px;display:grid;place-items:center}
-.ph-phone{position:relative;width:min(215px,58%);aspect-ratio:9/19;border-radius:36px;transform:rotate(11deg);
-  background:linear-gradient(160deg,#3b1470,#1b0b45 45%,#0d0626 80%);
-  border:2px solid rgba(196,181,253,.65);
-  box-shadow:inset 0 0 0 6px #0a0618,inset 0 0 60px rgba(139,92,246,.55),0 34px 60px rgba(0,0,0,.55);
-  display:grid;place-items:center;animation:phFloat 5.5s ease-in-out infinite alternate}
-@keyframes phFloat{from{transform:rotate(11deg) translateY(0)}to{transform:rotate(11deg) translateY(-16px)}}
-.ph-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:38%;height:18px;border-radius:99px;background:#05030f}
-.ph-flutter{width:44%;filter:drop-shadow(0 8px 22px rgba(84,197,248,.55))}
-.ph-wave{position:absolute;inset:auto -20% -12% -20%;height:46%;border-radius:50% 50% 0 0;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(139,92,246,.75),rgba(76,29,149,.15) 75%,transparent)}
-.ph-orbit{position:absolute;width:min(430px,115%);aspect-ratio:2.5/1;border-radius:50%;pointer-events:none;
-  border:2px solid transparent;border-top-color:rgba(196,181,253,.9);border-bottom-color:rgba(139,92,246,.35);
-  transform:rotate(-14deg);filter:drop-shadow(0 0 10px rgba(167,139,250,.8));animation:phOrbit 14s linear infinite}
-@keyframes phOrbit{from{transform:rotate(-14deg)}to{transform:rotate(346deg)}}
-.ph-shape{position:absolute;border-radius:26%;background:linear-gradient(145deg,#a78bfa,#6d28d9);
-  box-shadow:0 14px 28px rgba(76,29,149,.55),inset 0 1px 0 rgba(255,255,255,.35);animation:phShape 6s ease-in-out infinite alternate}
-.ph-s1{width:44px;height:44px;top:16%;inset-inline-start:6%;transform:rotate(24deg)}
-.ph-s2{width:56px;height:56px;bottom:20%;inset-inline-end:2%;transform:rotate(-18deg);animation-delay:-2.4s}
-.ph-s3{width:22px;height:22px;top:8%;inset-inline-end:22%;opacity:.75;animation-delay:-4s}
-@keyframes phShape{from{margin-top:0}to{margin-top:-14px}}
-.ph-shadow{position:absolute;bottom:4%;width:52%;height:26px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(14px)}
+/* ===== projects hero card: the app builds itself (one 8.2s CSS cycle, transform/opacity only) ===== */
+.ph-stage{position:relative;display:grid;place-items:center;animation:phFloat 7s ease-in-out infinite alternate}
+@keyframes phFloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.ph-build{display:block;width:min(272px,66%);height:auto;overflow:visible}
+.ph-build .b-frame{stroke-dasharray:1080;animation:phbFrame 8.2s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes phbFrame{0%{stroke-dashoffset:1080;opacity:1}9.3%{stroke-dashoffset:0;opacity:1}91%{stroke-dashoffset:0;opacity:1}95.5%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1080;opacity:0}}
+.ph-build .b-bar{transform-box:fill-box;transform-origin:50% 100%}
+.b-screen{animation:phbScreen 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbScreen{0%,1.22%{opacity:0}7.927%{opacity:1}85.366%{opacity:1}92.073%,100%{opacity:0}}
+.b-notch{animation:phbNotch 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbNotch{0%,6.707%{opacity:0;transform:translateY(-3px)}10.976%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-status{animation:phbStatus 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbStatus{0%,8.537%{opacity:0;transform:translateY(-4px)}12.805%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-head{animation:phbHead 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbHead{0%,10.976%{opacity:0;transform:translateY(-6px)}15.854%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-hero{animation:phbHero 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbHero{0%,15.244%{opacity:0;transform:translateY(10px) scale(.97)}21.341%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-tile1{animation:phbTile1 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbTile1{0%,21.341%{opacity:0;transform:translateY(8px)}26.22%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-tile2{animation:phbTile2 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbTile2{0%,23.171%{opacity:0;transform:translateY(8px)}28.049%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-chart{animation:phbChart 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbChart{0%,26.22%{opacity:0;transform:translateY(8px)}31.098%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-bar1{animation:phbBar1 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbBar1{0%,29.268%{opacity:0;transform:scaleY(.05)}35.976%{opacity:1;transform:scaleY(1)}85.366%{opacity:1;transform:scaleY(1)}92.073%,100%{opacity:0;transform:scaleY(1)}}
+.b-bar2{animation:phbBar2 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbBar2{0%,31.098%{opacity:0;transform:scaleY(.05)}37.805%{opacity:1;transform:scaleY(1)}85.366%{opacity:1;transform:scaleY(1)}92.073%,100%{opacity:0;transform:scaleY(1)}}
+.b-bar3{animation:phbBar3 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbBar3{0%,32.927%{opacity:0;transform:scaleY(.05)}39.634%{opacity:1;transform:scaleY(1)}85.366%{opacity:1;transform:scaleY(1)}92.073%,100%{opacity:0;transform:scaleY(1)}}
+.b-bar4{animation:phbBar4 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbBar4{0%,34.756%{opacity:0;transform:scaleY(.05)}41.463%{opacity:1;transform:scaleY(1)}85.366%{opacity:1;transform:scaleY(1)}92.073%,100%{opacity:0;transform:scaleY(1)}}
+.b-bar5{animation:phbBar5 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbBar5{0%,36.585%{opacity:0;transform:scaleY(.05)}43.293%{opacity:1;transform:scaleY(1)}85.366%{opacity:1;transform:scaleY(1)}92.073%,100%{opacity:0;transform:scaleY(1)}}
+.b-row1{animation:phbRow1 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbRow1{0%,40.244%{opacity:0;transform:translateX(14px)}45.732%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-row2{animation:phbRow2 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbRow2{0%,42.073%{opacity:0;transform:translateX(14px)}47.561%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-row3{animation:phbRow3 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbRow3{0%,43.902%{opacity:0;transform:translateX(14px)}49.39%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
+.b-tab{animation:phbTab 8.2s cubic-bezier(.22,.9,.28,1) infinite}
+@keyframes phbTab{0%,46.951%{opacity:0;transform:translateY(10px)}51.829%{opacity:1;transform:none}85.366%{opacity:1;transform:none}92.073%,100%{opacity:0;transform:none}}
 /* entrance */
 #projects .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 #projects .reveal.inview{opacity:1;transform:none}
@@ -1094,15 +1113,18 @@ html:not([data-theme="dark"]) .btn-show-more:hover{color:#fff}
 @media(max-width:1020px){.ref-grid{grid-template-columns:1fr 1fr}.proj-hero-card{grid-template-columns:1.05fr .95fr}}
 @media(max-width:760px){
   .proj-hero-card{grid-template-columns:1fr;padding:36px 26px 30px;text-align:start}
-  .ph-visual{min-height:330px;margin-top:6px}
-  .ph-phone{width:min(185px,52%)}
+  .ph-visual{min-height:300px;margin-top:6px}
+  .ph-build{width:min(212px,70%)}
   .ref-grid{grid-template-columns:1fr}
   .more-wrap{grid-template-columns:1fr}
   .ref-visual{height:262px}
   .ph-btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-  .ph-phone,.ph-orbit,.ph-shape,.ph-glow{animation:none!important}
+  .ph-stage,.ph-glow{animation:none!important}
+  .ph-build .b-screen,.ph-build .b-notch,.ph-build .b-status,.ph-build .b-head,.ph-build .b-hero,
+  .ph-build .b-tile1,.ph-build .b-tile2,.ph-build .b-chart,.ph-build .b-bar,.ph-build .b-row1,
+  .ph-build .b-row2,.ph-build .b-row3,.ph-build .b-tab,.ph-build .b-frame{animation:none!important}
   #projects .reveal{opacity:1;transform:none;transition:none}
   .more-wrap{transition:none}
 }
@@ -1344,7 +1366,7 @@ img,svg,video{max-width:100%}
   .proj-hero-card p{max-width:100%}
   .ph-btn{padding-inline:18px;text-align:center;white-space:normal}
   .ph-visual{min-height:300px;min-width:0}
-  .ph-orbit{width:100%}
+  .ph-build{width:min(214px,74%)}
   .ref-body{padding:20px 18px 22px}
   .ref-foot{flex-wrap:wrap}
   .btn-outline-purple{padding-inline:18px}
@@ -1375,7 +1397,6 @@ img,svg,video{max-width:100%}
   .cert-lb-backdrop{background:rgba(3,10,18,.92)}
   /* heavy blur filters + glow shadows */
   .ph-glow{filter:none;animation:none;opacity:.5}
-  .ph-shadow{filter:none}
   .feat-blob,.rv-blob,.show-glow{filter:none}
   .intro-glow{filter:none}
   .intro-floor{filter:none}
@@ -1386,12 +1407,15 @@ img,svg,video{max-width:100%}
   html[data-theme="dark"] .scroll-progress{box-shadow:none}
   .intro{will-change:auto}
   /* infinite decorative animations: stop them on phones entirely */
-  .ph-phone,.ph-orbit,.ph-shape,.hp-chip,.hp-badge,.hv-app,.hv-tech,
+  .ph-stage,.hp-chip,.hp-badge,.hv-app,.hv-tech,
   .hv-ring-1,.hv-ring-3,.avail .dot,.hero-pill .dot{animation:none!important}
-  .ph-phone{transform:rotate(11deg)}
   .hp-chip-flutter{transform:rotate(-3deg)}
 }
 /* pause decorative animation in sections scrolled offscreen (all sizes) */
-.anim-offscreen .ph-phone,.anim-offscreen .ph-orbit,.anim-offscreen .ph-shape,
+.anim-offscreen .ph-stage,.anim-offscreen .ph-build .b-frame,.anim-offscreen .ph-build .b-screen,
+.anim-offscreen .ph-build .b-notch,.anim-offscreen .ph-build .b-status,.anim-offscreen .ph-build .b-head,
+.anim-offscreen .ph-build .b-hero,.anim-offscreen .ph-build .b-tile1,.anim-offscreen .ph-build .b-tile2,
+.anim-offscreen .ph-build .b-chart,.anim-offscreen .ph-build .b-bar,.anim-offscreen .ph-build .b-row1,
+.anim-offscreen .ph-build .b-row2,.anim-offscreen .ph-build .b-row3,.anim-offscreen .ph-build .b-tab,
 .anim-offscreen .ph-glow,.anim-offscreen .hp-chip,.anim-offscreen .hp-badge,
 .anim-offscreen .hv-ring-1,.anim-offscreen .hv-ring-3{animation-play-state:paused!important}
