@@ -99,7 +99,7 @@ matches production paths exactly, so prefer it when checking changes.
   visitor's toggle choice is saved in `localStorage` (`ae-theme`).
 - **Layout / sections:** markup in `index.html`, styles in `css/style.css`.
   Section order is Hero → College → Credentials → Projects → How I Build →
-  Skills → Training → Contact.
+  Skills → Experience → Contact.
 
 ## Deploy
 

@@ -30,7 +30,7 @@ var I18N = {
 en:{
   brandName:"Ahmed M Elngar",
   introRole:"Flutter Developer", introSkip:"Skip intro",
-  brandSub:"Flutter Developer", navProjects:"Projects", navProcess:"How I build", navSkills:"Skills", navTraining:"Training", navCta:"Let's talk",
+  brandSub:"Flutter Developer", navProjects:"Projects", navProcess:"How I build", navSkills:"Skills", navExp:"Experience", navCta:"Let's talk",
   avail:"Open to junior Flutter roles, internships & app projects",
   heroRole:"Junior Flutter Developer",heroPill:"Junior Flutter Developer",heroTitle1:"Building thoughtful mobile",heroTitleGrad:"experiences",heroSub:"I'm a Flutter developer who loves turning ideas into beautiful, fast and user-friendly apps.",ctaCv:"Download CV",ctaProjects:"View Projects",ctaContact:"Contact Me", heroBuild:"building practical apps people actually use.",
   heroLede:"Clean user flows, solid state management with <strong>BLoC/Cubit</strong>, and real data behind every screen — for <strong>Android &amp; iOS</strong> from one Flutter codebase. Three working apps below, shown with their real screens.",
@@ -58,16 +58,17 @@ en:{
   skillNo:"local app data", skillRest:"REST-ready structure", skillRestS:"clean data layer",
   skill3T:"Tools & workflow", skillGit:"version control", skillAs:"build & debug",
   skillVs:"daily editor", skillFig:"implementing designs",
-  trainKicker:"// TRAINING", trainTitle:"Trained for mobile, studying systems",
-  train1T:"Cross-Platform Mobile App Development using Flutter",
-  train1B:"Information Technology Institute — intensive Flutter track covering Dart, state management and app architecture.",
-  trainDone:"Completed",
-  train2T:"Digital Egypt Pioneers Initiative",
-  train2B:"Mobile development training with hands-on project work alongside the graduation app.",
-  trainExp:"Training",
-  train3T:"Business Information Systems — Modern Academy Maadi",
-  train3B:"Class of 2027. The systems side of software: how apps fit into real business processes.",
-  trainStudy:"4th year",
+  expKicker:"// JOURNEY", expTitle:"Experience",
+  expDone:"Completed", expOngoing:"Ongoing",
+  expChallenge:"CHALLENGE", expAction:"ACTION", expResult:"RESULT",
+  exp1T:"ITI Training",
+  exp1C:"Turn a 102-hour cross-platform track into skills I could actually apply, not just theory.",
+  exp1A:"Completed all 102 training hours and applied each concept in hands-on Flutter projects.",
+  exp1R:"Finished the track with practical projects and a solid foundation in building cross-platform mobile apps.",
+  exp2T:"DEPI Training",
+  exp2C:"Go deeper into mobile app development with Flutter and Dart while keeping up with a structured training pace.",
+  exp2A:"Taking part in DEPI training and practicing through real projects such as FitLife.",
+  exp2R:"A growing project portfolio and stronger Flutter and Dart skills as the program continues.",
   navHome:"Home", navEdu:"College", navCred:"Credentials", navContact:"Contact",
   eduKicker:"// COLLEGE", eduTitle:"My College", eduName:"Modern Academy Maadi", eduDesc:"A private higher-education institution in Maadi, Cairo.", eduChip1:"Business Information Systems",
   eduDegree:"Bachelor of Business Information Systems (BIS)", eduPlace:"Maadi, Cairo",
@@ -92,7 +93,7 @@ en:{
 ar:{
   brandName:"أحمد النجار",
   introRole:"Flutter Developer", introSkip:"تخطي المقدمة",
-  brandSub:"Flutter Developer", navProjects:"المشاريع", navProcess:"طريقة شغلي", navSkills:"المهارات", navTraining:"التدريب", navCta:"كلّمني",
+  brandSub:"Flutter Developer", navProjects:"المشاريع", navProcess:"طريقة شغلي", navSkills:"المهارات", navExp:"الخبرة", navCta:"كلّمني",
   avail:"متاح لوظائف Flutter للمبتدئين، وتدريب، ومشاريع تطبيقات",
   heroRole:"Junior Flutter Developer",heroPill:"Junior Flutter Developer",heroTitle1:"أبني تجارب موبايل",heroTitleGrad:"مدروسة",heroSub:"مطوّر Flutter بحب أحوّل الأفكار لتطبيقات جميلة وسريعة وسهلة الاستخدام.",ctaCv:"تنزيل الـCV",ctaProjects:"شوف المشاريع",ctaContact:"تواصل معايا", heroBuild:"ببني تطبيقات عملية الناس تستخدمها فعلًا.",
   heroLede:"تجربة استخدام واضحة، وإدارة حالة منظمة بـ <strong>BLoC/Cubit</strong>، وبيانات حقيقية ورا كل شاشة — لـ <strong>Android &amp; iOS</strong> من كود Flutter واحد. تحت هتلاقي تلات تطبيقات شغالة، معروضة بشاشاتها الحقيقية.",
@@ -120,16 +121,17 @@ ar:{
   skillNo:"بيانات محلية", skillRest:"بنية جاهزة لـ REST", skillRestS:"طبقة بيانات نظيفة",
   skill3T:"Tools & Workflow", skillGit:"إدارة النسخ", skillAs:"بناء وتصحيح",
   skillVs:"المحرر اليومي", skillFig:"تنفيذ التصميمات",
-  trainKicker:"// TRAINING", trainTitle:"متدرب على الموبايل، وبدرس أنظمة",
-  train1T:"تطوير تطبيقات الموبايل متعددة المنصات بـ Flutter",
-  train1B:"معهد تكنولوجيا المعلومات ITI — مسار Flutter مكثف بيغطي Dart وإدارة الحالة ومعمارية التطبيقات.",
-  trainDone:"مكتمل",
-  train2T:"مبادرة رواد مصر الرقمية DEPI",
-  train2B:"تدريب على تطوير الموبايل مع شغل عملي على مشاريع جنب تطبيق التخرج.",
-  trainExp:"تدريب",
-  train3T:"نظم معلومات الأعمال — الأكاديمية الحديثة بالمعادي",
-  train3B:"دفعة ٢٠٢٧. الجانب النظامي للبرمجيات: إزاي التطبيقات بتخدم عمليات شغل حقيقية.",
-  trainStudy:"سنة رابعة",
+  expKicker:"// JOURNEY", expTitle:"الخبرة",
+  expDone:"مكتمل", expOngoing:"جارٍ",
+  expChallenge:"التحدي", expAction:"الإجراء", expResult:"النتيجة",
+  exp1T:"تدريب ITI",
+  exp1C:"أحوّل مسار 102 ساعة متعدد المنصات لمهارات أقدر أطبّقها فعلًا، مش مجرد نظرية.",
+  exp1A:"كمّلت الـ102 ساعة تدريب كلهم وطبّقت كل فكرة في مشاريع Flutter عملية.",
+  exp1R:"خلّصت المسار بمشاريع عملية وأساس قوي في بناء تطبيقات موبايل متعددة المنصات.",
+  exp2T:"تدريب DEPI",
+  exp2C:"أتعمّق أكتر في تطوير تطبيقات الموبايل بـ Flutter وDart وأنا ماشي على إيقاع تدريب منظّم.",
+  exp2A:"بشارك في تدريب DEPI وبتدرّب من خلال مشاريع حقيقية زي FitLife.",
+  exp2R:"بورتفوليو مشاريع بيكبر ومهارات Flutter وDart أقوى مع استمرار البرنامج.",
   navHome:"الرئيسية", navEdu:"الكلية", navCred:"الشهادات", navContact:"تواصل",
   eduKicker:"// COLLEGE", eduTitle:"كليتي", eduName:"Modern Academy Maadi", eduDesc:"مؤسسة تعليم عالٍ خاصة في المعادي بالقاهرة.", eduChip1:"نظم معلومات الأعمال",
   eduDegree:"بكالوريوس نظم معلومات الأعمال (BIS)", eduPlace:"المعادي، القاهرة",
@@ -733,10 +735,10 @@ certLbPanel.addEventListener("touchend", function(e){
   links.forEach(function(a){
     a.addEventListener("click", function(){ setActive(a.getAttribute("href").slice(1)); });
   });
-  /* process/training have no nav item: keep the nearest nav section lit */
+  /* process has no nav item: keep the nearest nav section lit */
   var spyMap = {top:"top", education:"education", credentials:"credentials",
                 projects:"projects", process:"projects", skills:"skills",
-                training:"skills", contact:"contact"};
+                experience:"experience", contact:"contact"};
   if ("IntersectionObserver" in window){
     var spy = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
