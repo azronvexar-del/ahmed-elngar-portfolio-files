@@ -27,6 +27,8 @@ js/
                       then the logic (showcase, language, theme, filters,
                       certificate lightbox, intro).
 assets/
+├── cv/
+│   └── Ahmed_Elngar_CV.pdf   CV downloaded by the hero "Download CV" button.
 └── images/           Every image as a real file (nothing inlined):
     ├── cert-eg24-flutter.webp
     ├── cert-excel-access.webp
